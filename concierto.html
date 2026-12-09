@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Nova | Conciertos</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111116;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #191820;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    color: #c49aff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #c49aff;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 8%;
+    background: linear-gradient(135deg, #281b38, #111116);
+}
+
+.hero h2 {
+    color: #c49aff;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+section {
+    padding: 55px 8%;
+}
+
+h2 {
+    color: #c49aff;
+    margin-bottom: 25px;
+}
+
+/* FILTROS */
+
+.filtros input {
+    display: none;
+}
+
+.botones-filtro {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.botones-filtro label {
+    background: #24212d;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    border: 1px solid #55466a;
+    transition: background 0.3s, transform 0.3s,
+                box-shadow 0.3s;
+}
+
+.botones-filtro label:hover {
+    background: #49365f;
+    transform: translateY(-3px);
+}
+
+/* ESTADO ACTIVO DE LOS FILTROS */
+
+#todos:checked ~ .botones-filtro label[for="todos"],
+#proximos:checked ~ .botones-filtro label[for="proximos"],
+#agotados:checked ~ .botones-filtro label[for="agotados"] {
+    background: #c49aff;
+    color: #111116;
+    box-shadow: 0 0 15px #c49aff66;
+}
+
+/* TARJETAS */
+
+.conciertos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.tarjeta {
+    background: #1d1b25;
+    border-radius: 15px;
+    overflow: hidden;
+    flex: 1 1 280px;
+    max-width: 400px;
+    transition: transform 0.4s, box-shadow 0.4s;
+    animation: aparecer 0.6s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px #c49aff33;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.contenido {
+    padding: 22px;
+}
+
+.contenido h3 {
+    color: #c49aff;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.contenido p {
+    margin: 7px 0;
+}
+
+.estado {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.disponible {
+    background: #245c3d;
+    color: #a7ffc6;
+}
+
+.agotado {
+    background: #762d36;
+    color: #ffd1d5;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 18px;
+    background: #c49aff;
+    color: #111116;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.boton:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.boton-deshabilitado {
+    background: #55515e;
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+/* FILTRO: TODOS */
+
+#todos:checked ~ .conciertos .tarjeta {
+    display: block;
+}
+
+/* FILTRO: PRÓXIMOS */
+
+#proximos:checked ~ .conciertos .tarjeta {
+    display: none;
+}
+
+#proximos:checked ~ .conciertos .proximo {
+    display: block;
+}
+
+/* FILTRO: AGOTADOS */
+
+#agotados:checked ~ .conciertos .tarjeta {
+    display: none;
+}
+
+#agotados:checked ~ .conciertos .sin-entradas {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    background: #191820;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 40px 6%;
+    }
+
+    .tarjeta {
+        max-width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Alex Nova</h1>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#conciertos">Conciertos</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <h2>Próximos conciertos</h2>
+    <p>
+        ¡Vive la experiencia de Alex Nova en directo!
+        Consulta las fechas, ciudades y disponibilidad de entradas.
+    </p>
+</section>
+
+<section id="conciertos">
+
+    <h2>Agenda de conciertos</h2>
+
+    <div class="filtros">
+
+        <input type="radio" name="filtro" id="todos" checked>
+        <input type="radio" name="filtro" id="proximos">
+        <input type="radio" name="filtro" id="agotados">
+
+        <div class="botones-filtro">
+            <label for="todos">Todos los conciertos</label>
+            <label for="proximos">Próximos conciertos</label>
+            <label for="agotados">Agotados</label>
+        </div>
+
+        <div class="conciertos">
+
+            <!-- CONCIERTO 1 -->
+
+            <article class="tarjeta proximo">
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800"
+                     alt="Festival de música">
+
+                <div class="contenido">
+                    <h3>Barcelona</h3>
+                    <p><strong>Fecha:</strong> 20/03/2027</p>
+                    <p><strong>Ciudad:</strong> Barcelona</p>
+                    <p><strong>Recinto:</strong> Palau Sant Jordi</p>
+
+                    <span class="estado disponible">Entradas disponibles</span>
+
+                    <br>
+                    <a class="boton" href="https://example.com">
+                        Consultar entradas
+                    </a>
+                </div>
+            </article>
+
+            <!-- CONCIERTO 2 -->
+
+            <article class="tarjeta proximo">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800"
+                     alt="Concierto con luces">
+
+                <div class="contenido">
+                    <h3>Madrid</h3>
+                    <p><strong>Fecha:</strong> 10/04/2027</p>
+                    <p><strong>Ciudad:</strong> Madrid</p>
+                    <p><strong>Recinto:</strong> WiZink Center</p>
+
+                    <span class="estado disponible">Entradas disponibles</span>
+
+                    <br>
+                    <a class="boton" href="https://example.com">
+                        Comprar entradas
+                    </a>
+                </div>
+            </article>
+
+            <!-- CONCIERTO 3 -->
+
+            <article class="tarjeta sin-entradas">
+                <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800"
+                     alt="Escenario de concierto">
+
+                <div class="contenido">
+                    <h3>Valencia</h3>
+                    <p><strong>Fecha:</strong> 15/05/2027</p>
+                    <p><strong>Ciudad:</strong> Valencia</p>
+                    <p><strong>Recinto:</strong> Roig Arena</p>
+
+                    <span class="estado agotado">¡AGOTADO!</span>
+
+                    <br>
+                    <a class="boton boton-deshabilitado">
+                        Sin entradas
+                    </a>
+                </div>
+            </article>
+
+            <!-- CONCIERTO 4 -->
+
+            <article class="tarjeta proximo">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800"
+                     alt="Público en un concierto">
+
+                <div class="contenido">
+                    <h3>Sevilla</h3>
+                    <p><strong>Fecha:</strong> 05/06/2027</p>
+                    <p><strong>Ciudad:</strong> Sevilla</p>
+                    <p><strong>Recinto:</strong> Estadio La Cartuja</p>
+
+                    <span class="estado disponible">Entradas disponibles</span>
+
+                    <br>
+                    <a class="boton" href="https://example.com">
+                        Comprar entradas
+                    </a>
+                </div>
+            </article>
+
+            <!-- CONCIERTO 5 -->
+
+            <article class="tarjeta sin-entradas">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800"
+                     alt="Festival multitudinario">
+
+                <div class="contenido">
+                    <h3>Bilbao</h3>
+                    <p><strong>Fecha:</strong> 18/06/2027</p>
+                    <p><strong>Ciudad:</strong> Bilbao</p>
+                    <p><strong>Recinto:</strong> Bilbao Arena</p>
+
+                    <span class="estado agotado">¡AGOTADO!</span>
+
+                    <br>
+                    <a class="boton boton-deshabilitado">
+                        Sin entradas
+                    </a>
+                </div>
+            </article>
+
+            <!-- CONCIERTO 6 -->
+
+            <article class="tarjeta proximo">
+                <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800"
+                     alt="Escenario iluminado">
+
+                <div class="contenido">
+                    <h3>Zaragoza</h3>
+                    <p><strong>Fecha:</strong> 02/07/2027</p>
+                    <p><strong>Ciudad:</strong> Zaragoza</p>
+                    <p><strong>Recinto:</strong> Pabellón Príncipe Felipe</p>
+
+                    <span class="estado disponible">Entradas disponibles</span>
+
+                    <br>
+                    <a class="boton" href="https://example.com">
+                        Consultar entradas
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p>Alex Nova © 2026 | Todos los derechos reservados</p>
+    <p>Fechas y conciertos ficticios para un proyecto educativo.</p>
+</footer>
+
+</body>
+</html>

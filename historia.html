@@ -1,59 +1,448 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">
-    <head>
-        <link rel="stylesheet" href="estils.css">
-        <title>Inicio - Studio La Gazela</title>
-    </head>
-    <body>
-        <header>
-            <div class="marca">
-                <img src="images/*" alt="Logotipo" class="logo">
-                <h1>Algo</h1>
-                <p>Algo</p>
+<html lang="es">
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Nova | Biografía y trayectoria</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111116;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #191820;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    color: #c49aff;
+    font-size: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #c49aff;
+}
+
+section {
+    padding: 60px 8%;
+}
+
+h2 {
+    color: #c49aff;
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 8%;
+    background: linear-gradient(135deg, #21172d, #111116);
+}
+
+.hero h2 {
+    font-size: 42px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+}
+
+.bio {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.bio img {
+    width: 300px;
+    max-width: 100%;
+    border-radius: 15px;
+    animation: aparecer 1.2s ease;
+}
+
+.bio div {
+    flex: 1;
+    min-width: 250px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CARRUSEL SIN JAVASCRIPT */
+
+.carrusel {
+    max-width: 750px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.carrusel input {
+    display: none;
+}
+
+.pista {
+    display: flex;
+    width: 400%;
+    transition: transform 0.7s ease;
+}
+
+.diapo {
+    width: 25%;
+    position: relative;
+}
+
+.diapo img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.diapo p {
+    background: #21172d;
+    padding: 15px;
+    text-align: center;
+}
+
+#foto1:checked ~ .pista {
+    transform: translateX(0);
+}
+
+#foto2:checked ~ .pista {
+    transform: translateX(-25%);
+}
+
+#foto3:checked ~ .pista {
+    transform: translateX(-50%);
+}
+
+#foto4:checked ~ .pista {
+    transform: translateX(-75%);
+}
+
+.controles {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.controles label {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background: #777;
+    border-radius: 50%;
+    margin: 5px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.controles label:hover {
+    background: #c49aff;
+    transform: scale(1.3);
+}
+
+#foto1:checked ~ .controles label[for="foto1"],
+#foto2:checked ~ .controles label[for="foto2"],
+#foto3:checked ~ .controles label[for="foto3"],
+#foto4:checked ~ .controles label[for="foto4"] {
+    background: #c49aff;
+}
+
+/* LINEA DEL TIEMPO */
+
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: auto;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: #c49aff;
+}
+
+.evento {
+    position: relative;
+    margin: 30px 0 30px 55px;
+    padding: 20px;
+    background: #1d1b25;
+    border-radius: 12px;
+    transition: transform 0.4s, box-shadow 0.4s;
+    animation: aparecer 1s ease;
+}
+
+.evento::before {
+    content: "";
+    position: absolute;
+    left: -44px;
+    top: 25px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #c49aff;
+    border: 3px solid #111116;
+}
+
+.evento:hover {
+    transform: translateX(10px);
+    box-shadow: 0 0 18px #c49aff55;
+}
+
+.evento h3 {
+    color: #c49aff;
+    margin-bottom: 10px;
+}
+
+.evento img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 15px;
+    transition: transform 0.5s, filter 0.5s;
+}
+
+.evento img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.15);
+}
+
+footer {
+    background: #191820;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 40px 6%;
+    }
+
+    .diapo img {
+        height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Alex Nova</h1>
+    <nav>
+        <a href="#biografia">Biografía</a>
+        <a href="#galeria">Galería</a>
+        <a href="#trayectoria">Trayectoria</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>La historia de Alex Nova</h2>
+    <p>
+        Descubre el origen, los comienzos y los momentos más importantes
+        de la carrera musical de Alex Nova.
+    </p>
+</section>
+
+<section id="biografia">
+    <h2>Biografía y orígenes</h2>
+
+    <div class="bio">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=700"
+             alt="Cantante actuando en un escenario">
+
+        <div>
+            <p>
+                Alex Nova es un artista musical ficticio que nació en Barcelona,
+                España. Desde pequeño mostró interés por la música y comenzó
+                a experimentar con diferentes sonidos y estilos.
+            </p>
+
+            <br>
+
+            <p>
+                Durante su adolescencia empezó a escribir canciones y a
+                compartir sus primeras grabaciones en internet. Su estilo
+                combina pop, música electrónica e influencias urbanas.
+            </p>
+
+            <br>
+
+            <p>
+                Con esfuerzo y creatividad, fue construyendo una identidad
+                musical propia y consiguiendo que más personas conocieran
+                sus canciones.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="galeria">
+    <h2>Galería de imágenes</h2>
+
+    <p>Selecciona los puntos para cambiar de imagen.</p>
+    <br>
+
+    <div class="carrusel">
+
+        <input type="radio" name="fotos" id="foto1" checked>
+        <input type="radio" name="fotos" id="foto2">
+        <input type="radio" name="fotos" id="foto3">
+        <input type="radio" name="fotos" id="foto4">
+
+        <div class="pista">
+
+            <div class="diapo">
+                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900"
+                     alt="Cantante en sus primeros años">
+                <p>Los primeros pasos en la música</p>
             </div>
-            <!--<input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-icon">&#9776;</label>-->
-            <nav class="menu">
-                <a href="index.html">Inicio</a>
-                <a href="historia.html">historia</a>
-                <a href="musica.html">Música</a>
-                <a href="concerts.html">Conciertos</a>
-                <a href="contacte.html">Contactos</a>
-            </nav>
-        </header>
 
-        <main>
-            Requeriments:<br/><br/>
+            <div class="diapo">
+                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=900"
+                     alt="Concierto musical">
+                <p>Primeras actuaciones en directo</p>
+            </div>
 
-            Explicar l'origen i la trajectòria de l'artista.<br/>
-            Crear una línia temporal amb els principals esdeveniments de la seva carrera.<br/>
-            Afegir fotografies, il·lustracions o imatges relacionades amb cada etapa.<br/>
-            Implementar un carrusel d'imatges interactiu sense JavaScript.<br/>
-            Aplicar animacions CSS a les imatges o als elements de la línia temporal.<br/>
-            Incorporar transicions suaus entre els diferents elements del carrusel.<br/>
-        </main>        
-        <footer>
-            <h2>Enlaces de información</h2>
-            <a href="https://www.instagram.com">
-                <img src="images/svg/instagram-1-svgrepo-com.svg" height="40" width="40">
-            </a>
-            
-            <a href="https://www.tiktok.com">
-                <img src="images/svg/tiktok-logo-logo-svgrepo-com.svg" height="40" width="40">
-            </a>
+            <div class="diapo">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=900"
+                     alt="Artista actuando">
+                <p>El crecimiento de su carrera</p>
+            </div>
 
-            <a href="https://www.youtube.com">
-                <img src="images/svg/youtube-color-svgrepo-com.svg" height="40" width="40">
-            </a>
+            <div class="diapo">
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900"
+                     alt="Festival de música">
+                <p>Actuaciones en grandes escenarios</p>
+            </div>
 
-            <a href="https://www.spotify.com">
-                <img src="images/svg/spotify-color-svgrepo-com.svg" height="40" width="40">
-            </a>
-            <hr/>
-            <p>Copyright (c) 2026 Luis Portero Utrilla</p>
-            
-        </footer>
-    </body>
+        </div>
+
+        <div class="controles">
+            <label for="foto1"></label>
+            <label for="foto2"></label>
+            <label for="foto3"></label>
+            <label for="foto4"></label>
+        </div>
+
+    </div>
+</section>
+
+<section id="trayectoria">
+    <h2>Línea del tiempo: trayectoria profesional</h2>
+
+    <div class="timeline">
+
+        <div class="evento">
+            <h3>2021 - Sus primeros pasos</h3>
+            <p>
+                Alex comienza a escribir canciones y a realizar sus
+                primeras grabaciones caseras.
+            </p>
+            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=900"
+                 alt="Estudio de grabación">
+        </div>
+
+        <div class="evento">
+            <h3>2022 - Primer lanzamiento</h3>
+            <p>
+                Publica su primer sencillo independiente y empieza
+                a compartir su música en plataformas digitales.
+            </p>
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900"
+                 alt="Cantante con micrófono">
+        </div>
+
+        <div class="evento">
+            <h3>2023 - Primeros conciertos</h3>
+            <p>
+                Empieza a actuar en pequeños escenarios y a conectar
+                con el público a través de sus canciones.
+            </p>
+            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900"
+                 alt="Concierto en directo">
+        </div>
+
+        <div class="evento">
+            <h3>2024 - Nuevo proyecto musical</h3>
+            <p>
+                Trabaja en nuevas canciones y desarrolla un sonido
+                más personal, mezclando pop y electrónica.
+            </p>
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900"
+                 alt="Festival musical">
+        </div>
+
+        <div class="evento">
+            <h3>2025 - Consolidación artística</h3>
+            <p>
+                Amplía su público y continúa trabajando en nuevos
+                proyectos y actuaciones musicales.
+            </p>
+            <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=900"
+                 alt="Escenario iluminado">
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>Proyecto ficticio sobre Alex Nova | 2026</p>
+</footer>
+
+</body>
 </html>

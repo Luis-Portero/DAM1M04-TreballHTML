@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Nova | Contacto</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111116;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #191820;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    color: #c49aff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #c49aff;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 8%;
+    background: linear-gradient(135deg, #281b38, #111116);
+}
+
+.hero h2 {
+    color: #c49aff;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+section {
+    padding: 50px 8%;
+}
+
+h2 {
+    color: #c49aff;
+    margin-bottom: 25px;
+}
+
+/* INFORMACIÓN DE CONTACTO */
+
+.contacto-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.info-card {
+    flex: 1 1 220px;
+    background: #1d1b25;
+    padding: 25px;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 18px #c49aff44;
+}
+
+.info-card h3 {
+    color: #c49aff;
+    margin-bottom: 12px;
+}
+
+.info-card a {
+    color: white;
+    text-decoration: none;
+}
+
+.info-card a:hover {
+    color: #c49aff;
+}
+
+/* MAPA */
+
+.mapa {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    border-radius: 15px;
+}
+
+/* FORMULARIO */
+
+.formulario {
+    max-width: 750px;
+    margin: auto;
+    background: #1d1b25;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #55466a;
+    border-radius: 8px;
+    background: #111116;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s,
+                box-shadow 0.3s,
+                transform 0.3s;
+}
+
+/* CAMPOS VALIDOS */
+
+.campo input:valid,
+.campo select:valid,
+.campo textarea:valid {
+    border-color: #42bd78;
+}
+
+/* CAMPOS INVALIDOS */
+
+.campo input:invalid:not(:placeholder-shown),
+.campo textarea:invalid:not(:placeholder-shown) {
+    border-color: #e35b68;
+}
+
+/* EFECTO AL RECIBIR EL FOCO */
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #c49aff;
+    box-shadow: 0 0 12px #c49aff66;
+    transform: scale(1.01);
+}
+
+.campo textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+button {
+    background: #c49aff;
+    color: #111116;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.04);
+}
+
+.nota {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+footer {
+    background: #191820;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 35px 6%;
+    }
+
+    .formulario {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Alex Nova</h1>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#datos">Contacto</a>
+        <a href="#formulario">Formulario</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <h2>Contacta con Alex Nova</h2>
+    <p>
+        ¿Tienes alguna pregunta, propuesta o quieres colaborar?
+        Ponte en contacto con nuestro equipo.
+    </p>
+</section>
+
+<!-- INFORMACIÓN DE CONTACTO -->
+
+<section id="datos">
+    <h2>Información de contacto</h2>
+
+    <div class="contacto-info">
+
+        <div class="info-card">
+            <h3>Dirección</h3>
+            <p>
+                Calle de la Música, 25<br>
+                08001 Barcelona, España
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Teléfono</h3>
+            <p>
+                <a href="tel:+34900123456">
+                    +34 900 123 456
+                </a>
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Correo electrónico</h3>
+            <p>
+                <a href="mailto:contacto@alexnova.example">
+                    contacto@alexnova.example
+                </a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GOOGLE MAPS -->
+
+<section>
+    <h2>¿Dónde estamos?</h2>
+
+    <iframe
+        class="mapa"
+        src="https://www.google.com/maps?q=Barcelona,España&output=embed"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa de Barcelona">
+    </iframe>
+</section>
+
+<!-- FORMULARIO -->
+
+<section id="formulario">
+    <h2>Envíanos un mensaje</h2>
+
+    <form class="formulario" action="#" method="get">
+
+        <div class="campo">
+            <label for="nombre">Nombre completo:</label>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Escribe tu nombre"
+                required
+                minlength="3"
+                maxlength="50"
+                pattern="[A-Za-zÁÉÍÓÚáéíóúÜüÑñ ]{3,50}">
+        </div>
+
+        <div class="campo">
+            <label for="telefono">Teléfono:</label>
+            <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                placeholder="Ejemplo: 612345678"
+                required
+                pattern="[0-9+ ]{9,15}"
+                title="Introduce entre 9 y 15 caracteres numéricos, espacios o el signo +">
+        </div>
+
+        <div class="campo">
+            <label for="email">Correo electrónico:</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="ejemplo@correo.com"
+                required>
+        </div>
+
+        <div class="campo">
+            <label for="motivo">Motivo de contacto:</label>
+
+            <select id="motivo" name="motivo" required>
+                <option value="">Selecciona un motivo</option>
+                <option value="conciertos">Conciertos</option>
+                <option value="colaboracion">Colaboraciones</option>
+                <option value="prensa">Prensa</option>
+                <option value="contratacion">Contratación</option>
+                <option value="otro">Otro</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="mensaje">Mensaje:</label>
+            <textarea
+                id="mensaje"
+                name="mensaje"
+                placeholder="Escribe aquí tu mensaje..."
+                required
+                minlength="10"
+                maxlength="1000"></textarea>
+        </div>
+
+        <button type="submit">
+            Enviar mensaje
+        </button>
+
+        <p class="nota">
+            Todos los campos son obligatorios.
+            Este formulario es una demostración y no envía
+            los datos a ningún servidor.
+        </p>
+
+    </form>
+</section>
+
+<footer>
+    <p>Alex Nova © 2026 | Todos los derechos reservados</p>
+    <p>Proyecto educativo ficticio.</p>
+</footer>
+
+</body>
+</html>
