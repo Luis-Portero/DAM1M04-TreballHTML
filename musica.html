@@ -255,13 +255,27 @@ audio {
 
 /* FOOTER */
 
-footer {
-    background: #09090d;
-    padding: 30px;
-    text-align: center;
-    color: #999;
-}
+        footer {
+            background-color: #09090d;
+            padding: 30px;
+            text-align: center;
+            color: #999;
+        }
 
+        footer p {
+            margin: 10px;
+        }
+        .class1{
+            margin: 10px;
+        }
+        .class1 > a{
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+        }
+        .class1 > a:hover{
+            color: #c49aff;
+        }
 /* MOVILES */
 
 @media(max-width:700px) {
@@ -458,10 +472,23 @@ footer {
 
 <!-- FOOTER -->
 
-<footer>
-    <p>© 2026 Alex Nova | Todos los derechos reservados</p>
-    <p>Diseñado con HTML5 y CSS3</p>
-</footer>
+
+    <footer>
+
+        <p>© 2027 ALEX NOVA</p>
+
+        <p>Official Artist Website</p>
+        <div class="class1">
+            <hr/>
+            <br/>
+            <a href="index.html">Inicio</a>
+            <a href="musica.html">Música</a>
+            <a href="historia.html">Historia</a>
+            <a href="concierto.html">Conciertos</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+
+    </footer>
 
 </body>
 </html>
